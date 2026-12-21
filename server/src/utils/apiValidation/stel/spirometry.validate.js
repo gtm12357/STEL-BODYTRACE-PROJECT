@@ -3,7 +3,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Spirometry Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
         "data": {
             Optional["fvc"]: {

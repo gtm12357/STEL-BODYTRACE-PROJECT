@@ -9,9 +9,6 @@ let latestMeasurement = 0;
 
 function receiveBodytraceMeasurements(data) {
     latestMeasurement += 1;
-    // if (data.measure.type == "bloodpressure") {
-    //     addBodytraceBloodPressures(data);
-    // } e;
     switch (data.measure.type) {
         case "bloodpressure":
             addBodytraceBloodPressures(data);

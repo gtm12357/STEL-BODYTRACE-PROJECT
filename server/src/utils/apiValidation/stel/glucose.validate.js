@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Glucose Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
   "data": {
     "glucose": {
@@ -32,17 +32,5 @@ function validateGlucose(measurementData) {
         return error.details[0].message
     };
 };
-
-// const measurementData =
-// {
-//     "irregularPulse": {
-//         "value": true,
-//         "unit": null,
-//     }
-// }
-
-
-// const result = validateEKG(measurementData);
-// console.log(result);
 
 module.exports = validateGlucose;

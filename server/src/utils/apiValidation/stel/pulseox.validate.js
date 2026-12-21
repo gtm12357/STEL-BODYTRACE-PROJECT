@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Pulse Oximetry Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
  "data": {
     "spo2": {
@@ -49,20 +49,5 @@ function validateSpO2(measurementData) {
         return error.details[0].message
     }
 }
-
-const measurementData = {
-    "spo2": {
-        "value": 96,
-        "unit": "%"
-    },
-    "heartRate": {
-        "value": 87,
-        "unit": "bpm"
-    }
-};
-
-// const result = validateSpO2(measurementData);
-// console.log(result);
-
 
 module.exports = validateSpO2;

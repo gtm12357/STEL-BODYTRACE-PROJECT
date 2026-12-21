@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Push-based RPM device ingestion API for Stel and BodyTrace devices",
   "main": "index.js",
   "scripts": {
     "watch": "nodemon src/server.js",
@@ -9,8 +9,8 @@
     "test-watch": "jest --watch",
     "start": "node src/server.js"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Gennaro T. Maida, MS",
+  "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
@@ -27,5 +27,8 @@
     "setupFiles": [
       "./src/tests/setupEnv.js"
     ]
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

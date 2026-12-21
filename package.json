@@ -1,7 +1,7 @@
 {
   "name": "stel-bodytrace-project",
   "version": "1.0.0",
-  "description": "",
+  "description": "Push-based RPM device ingestion API for Stel and BodyTrace devices",
   "main": "index.js",
   "scripts": {
     "install-server": "npm install --prefix server",
@@ -11,16 +11,19 @@
     "client": "npm start --prefix client",
     "watch": "npm run server & npm run client",
     "deploy": "npm run build --prefix client && npm start --prefix server",
-    "test": "npm test --prefix server && npm test --prefix client"
+    "test": "npm test --prefix server && CI=true npm test --prefix client -- --watchAll=false"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gtm1235/STEL-BODYTRACE-PROJECT.git"
+    "url": "git+https://github.com/gtm12357/STEL-BODYTRACE-PROJECT.git"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Gennaro T. Maida, MS",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/gtm1235/STEL-BODYTRACE-PROJECT/issues"
+    "url": "https://github.com/gtm12357/STEL-BODYTRACE-PROJECT/issues"
   },
-  "homepage": "https://github.com/gtm1235/STEL-BODYTRACE-PROJECT#readme"
+  "homepage": "https://github.com/gtm12357/STEL-BODYTRACE-PROJECT#readme",
+  "engines": {
+    "node": ">=18"
+  }
 }

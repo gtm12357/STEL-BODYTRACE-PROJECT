@@ -15,7 +15,7 @@ JOI Validation script is for JSON Glucose Object Below
 
 function validateGlucose(measurementData) {
     const glucoseSchema = Joi.object({
-        "glucose": {
+        "glucose": Joi.object({
             "value": Joi.number()
             .strict()
             .min(0)
@@ -24,7 +24,7 @@ function validateGlucose(measurementData) {
 
             "unit": Joi.valid("mg/dL")
             .required(),
-        }
+        }).required()
     });
     const { error, value } = glucoseSchema.validate(measurementData)
 

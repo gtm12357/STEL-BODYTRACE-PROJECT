@@ -35,23 +35,17 @@ JOI Validation script is for JSON General Data Object Below
 
 */
 function generalStelSchemaValidation(data) {
-  const measurementData = data.measure.data;
-  //console.log(measurementData);
-
-  const generalStelSchema = Joi.object({
+    const generalStelSchema = Joi.object({
     id: Joi.string()
       .length(36)
       .strict()
       .required(),
 
-    meta: Joi.object({})
-    .required(),
-
-    meta: {
+    meta: Joi.object({
       schemaVersion: Joi.string()
       .strict()
       .required()
-    },
+    }).required(),
 
     hubId: Joi.string()
       .alphanum()
@@ -61,7 +55,7 @@ function generalStelSchemaValidation(data) {
     transmissionTime: Joi.date()
       .required(),
 
-    device: {
+    device: Joi.object({
       mac: Joi.string()
         .pattern(new RegExp('^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$'))
         .required(),
@@ -73,9 +67,9 @@ function generalStelSchemaValidation(data) {
       model:Joi.alternatives()
       .try(Joi.string(), Joi.number(), null)
       .required(),
-    },
+    }).required(),
 
-    measure: {
+    measure: Joi.object({
       "type": Joi.string()
       .strict()
         .required()
@@ -99,7 +93,7 @@ function generalStelSchemaValidation(data) {
       "data": Joi.object()
         .required()
 
-    },
+    }).required(),
   })
 
   const { error, value } = generalStelSchema.validate(data)
@@ -110,6 +104,8 @@ function generalStelSchemaValidation(data) {
   if (error != undefined) {
     return error.details[0].message
   }
+
+  const measurementData = data.measure.data;
 
   switch (data.measure.type) {
     case "bloodpressure":

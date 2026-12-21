@@ -38,7 +38,7 @@ function validateINR(measurementData) {
         }).optional().with('value', 'unit')
             .with('unit', 'value'),
 
-        "pt": {
+        "pt": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -49,7 +49,7 @@ function validateINR(measurementData) {
                 .strict()
                 .valid("secs")
                 .required()
-        },
+        }).required(),
 
         "control": Joi.object({
             "value": Joi.valid("high", "low"),

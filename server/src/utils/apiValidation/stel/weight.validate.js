@@ -14,7 +14,7 @@ JOI Validation script is for JSON Weight Object Below
 
 function validateWeight(measurementData) {
     const weightSchema = Joi.object({
-        "weight": {
+        "weight": Joi.object({
             "value": Joi.number()
             .strict()
             .min(0)
@@ -23,7 +23,7 @@ function validateWeight(measurementData) {
 
             "unit": Joi.valid("lbs")
             .required(),
-        }
+        }).required()
     });
     const { error, value } = weightSchema.validate(measurementData)
 

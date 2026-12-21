@@ -18,7 +18,7 @@ JOI Validation script is for JSON Pulse Oximetry Object Below
 
 function validateSpO2(measurementData) {
     const SpO2Schema = Joi.object({
-        "spo2": {
+        "spo2": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -28,9 +28,9 @@ function validateSpO2(measurementData) {
             "unit": Joi.string()
                 .valid("%")
                 .required()
-        },
+        }).required(),
 
-        "heartRate": {
+        "heartRate": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -41,7 +41,7 @@ function validateSpO2(measurementData) {
                 .strict()
                 .valid("bpm")
                 .required()
-        },
+        }).required(),
     })
     const { error, value } = SpO2Schema.validate(measurementData)
 

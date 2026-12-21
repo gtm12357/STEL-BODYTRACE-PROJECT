@@ -47,7 +47,7 @@ function validateSpirometry(measurementData) {
             .with('value', 'unit')
             .with('unit', 'value'),
 
-        "fev1": {
+        "fev1": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -58,7 +58,7 @@ function validateSpirometry(measurementData) {
                 .strict()
                 .valid("liters")
                 .required()
-        },
+        }).required(),
 
         "pef": Joi.object(
             {

@@ -17,7 +17,7 @@ JOI Validation script is for JSON Temperature Object Below
 
 function validateTemperature(measurementData) {
     const temperatureSchema = Joi.object({
-        "temperature": {
+        "temperature": Joi.object({
             "value": Joi.number()
             .strict()
             .min(20)
@@ -26,7 +26,7 @@ function validateTemperature(measurementData) {
 
             "unit": Joi.valid("celsius")
             .required(),
-        }
+        }).required()
     });
     const { error, value } = temperatureSchema.validate(measurementData)
 

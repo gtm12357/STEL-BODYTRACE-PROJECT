@@ -14,13 +14,13 @@ JOI Validation script is for JSON EKG Object Below
 
 function validateEKG(measurementData) {
     const EKGSchema = Joi.object({
-        "irregularPulse": {
+        "irregularPulse": Joi.object({
             "value": Joi.boolean()
             .strict()
             .required(),
             "unit": Joi.valid(null)
             .required(),
-        }
+        }).required()
 
     })
     const { error, value } = EKGSchema.validate(measurementData)

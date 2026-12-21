@@ -1,5 +1,5 @@
 const { flattenJSON } = require('../utils/utils');
-const { addBodytraceBloodPressures } = require('./bodytrace/Bodytrace.model.bp');
+const { addBodytraceBloodPressures } = require('./bodytrace/bodytrace.model.bp');
 const { addBodytraceWeights } = require('./bodytrace/bodytrace.model.weight');
 
 const bodytraceMeasurements = new Map();

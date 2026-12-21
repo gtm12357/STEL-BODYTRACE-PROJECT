@@ -13,7 +13,7 @@ const validateWeight = require('./weight.validate')
 
 /*
 JOI Validation script is for JSON General Data Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
 {
   "id": "35263822-7b2e-4683-8720-d31ffb12149b",
@@ -35,23 +35,17 @@ JOI Validation script is for JSON General Data Object Below
 
 */
 function generalStelSchemaValidation(data) {
-  const measurementData = data.measure.data;
-  //console.log(measurementData);
-
   const generalStelSchema = Joi.object({
     id: Joi.string()
       .length(36)
       .strict()
       .required(),
 
-    meta: Joi.object({})
-    .required(),
-
-    meta: {
+    meta: Joi.object({
       schemaVersion: Joi.string()
       .strict()
       .required()
-    },
+    }).required(),
 
     hubId: Joi.string()
       .alphanum()
@@ -61,7 +55,7 @@ function generalStelSchemaValidation(data) {
     transmissionTime: Joi.date()
       .required(),
 
-    device: {
+    device: Joi.object({
       mac: Joi.string()
         .pattern(new RegExp('^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$'))
         .required(),
@@ -73,9 +67,9 @@ function generalStelSchemaValidation(data) {
       model:Joi.alternatives()
       .try(Joi.string(), Joi.number(), null)
       .required(),
-    },
+    }).required(),
 
-    measure: {
+    measure: Joi.object({
       "type": Joi.string()
       .strict()
         .required()
@@ -99,7 +93,7 @@ function generalStelSchemaValidation(data) {
       "data": Joi.object()
         .required()
 
-    },
+    }).required(),
   })
 
   const { error, value } = generalStelSchema.validate(data)
@@ -110,6 +104,8 @@ function generalStelSchemaValidation(data) {
   if (error != undefined) {
     return error.details[0].message
   }
+
+  const measurementData = data.measure.data;
 
   switch (data.measure.type) {
     case "bloodpressure":
@@ -155,45 +151,4 @@ function generalStelSchemaValidation(data) {
   }
 }
 
-
-
-
-// const dataBP = {
-//   "id": "35263822-7b2e-4683-8720-d31ffb12149b",
-//   "meta": {
-//     "schemaVersion": "stel-v2.0"
-//   },
-//   "hubId": "ABCDE12345",
-//   "transmissionTime": "2021-11-29T16:18:10+00:00",
-//   "device": {
-//     "mac": "AB:CD:EF:12:34:5E",
-//     "make": null,
-//     "model": "BP Cuff"
-//   },
-//   "measure": {
-//     "type": "inr",
-//     "time": "2021-11-29T16:18:10+00:00",
-//     "data": {
-//       "inr": {
-//         "value": 2.4,
-//         "unit": null
-//       },
-//       "pt": {
-//           "value": 1.327,
-//           "unit": "secs"  
-//       },
-//       "control": {
-//           "value": "high",
-//           "unit": null 
-//       },
-//       "status": {
-//           "value": "pass",
-//           "unit": null
-//       }
-//     }
-//   }
-// }
-
-// const result = generalStelSchemaValidation(dataBP);
-// console.log(result)
 module.exports = generalStelSchemaValidation;

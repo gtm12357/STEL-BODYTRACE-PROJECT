@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON EKG Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
 "data": {
     "irregularPulse": {
@@ -14,13 +14,13 @@ JOI Validation script is for JSON EKG Object Below
 
 function validateEKG(measurementData) {
     const EKGSchema = Joi.object({
-        "irregularPulse": {
+        "irregularPulse": Joi.object({
             "value": Joi.boolean()
             .strict()
             .required(),
             "unit": Joi.valid(null)
             .required(),
-        }
+        }).required()
 
     })
     const { error, value } = EKGSchema.validate(measurementData)
@@ -29,17 +29,5 @@ function validateEKG(measurementData) {
         return error.details[0].message
     }
 }
-
-// const measurementData =
-// {
-//     "irregularPulse": {
-//         "value": true,
-//         "unit": null,
-//     }
-// }
-
-
-// const result = validateEKG(measurementData);
-// console.log(result);
 
 module.exports = validateEKG;

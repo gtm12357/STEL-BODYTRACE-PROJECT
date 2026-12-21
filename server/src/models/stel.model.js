@@ -18,9 +18,6 @@ let latestMeasurement = 0;
 
 function receiveStelMeasurements(data) {
     latestMeasurement += 1;
-    // if (data.measure.type == "bloodpressure") {
-    //     addStelBloodPressures(data);
-    // } e;
     switch (data.measure.type) {
         case "bloodpressure":
             addStelBloodPressures(data);

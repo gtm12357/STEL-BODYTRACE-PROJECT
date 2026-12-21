@@ -2,11 +2,11 @@ const request = require('supertest');
 const app = require('../../app');
 
 const headerKey = "Authorization";
-const headerValue = "Bearer 1234";
+const headerValue = `Bearer ${process.env.STEL_WEBHOOK_TOKEN}`;
 
 /*
 Testing GET requests -- Basic testing Response codes and basic API Functionality.  Validation is done extensively
-with in validation.js testing modules
+within validation.js testing modules
 */
 
 describe('Test GET /stel data', () => {
@@ -109,7 +109,7 @@ describe('Test GET /stel/wearable data', () => {
     });
 });
 
-describe('Test GET /stel/weight data', () => {
+describe('Test GET /stel/weights data', () => {
     test('It should respond with a 200 success', async () => {
         const response = await request(app)
             .get('/stel/weights')
@@ -121,14 +121,11 @@ describe('Test GET /stel/weight data', () => {
 
 
 /*
-POST TESTING VALID BELOW -- Note that extensive validation is done with in validation.test.js
+POST TESTING VALID BELOW -- Note that extensive validation is done within validation.test.js
 files.  This is testing status codes and API general function
 */
 
 describe('Test POST stel', () => {
-    const headerKey = "Authorization";
-    const headerValue = "Bearer 1234";
-
     const bloodPressureData = {
         "id": "35263822-7b2e-4683-8720-d31ffb12149b",
         "meta": {
@@ -1052,7 +1049,7 @@ describe('Test POST stel Bad Data', () => {
         })
     });
 
-    test('POST Bad EKG -- It should respond with test code 201 success', async () => {
+    test('POST Bad EKG -- It should respond with test code 400 and transmissionTime required', async () => {
         const response = await request(app)
             .post('/stel')
             .set(headerKey, headerValue)
@@ -1065,7 +1062,7 @@ describe('Test POST stel Bad Data', () => {
         })
     });
 
-    test('POST Bad SpO2 -- It should respond with test code 400 and Bad MAC success', async () => {
+    test('POST Bad SpO2 -- It should respond with test code 400 and Bad MAC', async () => {
         const response = await request(app)
             .post('/stel')
             .set(headerKey, headerValue)
@@ -1078,7 +1075,7 @@ describe('Test POST stel Bad Data', () => {
         });
     });
 
-    test('POST Bad glucose -- It should respond with test code 400 and Value should bve less', async () => {
+    test('POST Bad glucose -- It should respond with test code 400 and Value should be less', async () => {
         const response = await request(app)
             .post('/stel')
             .set(headerKey, headerValue)
@@ -1091,7 +1088,7 @@ describe('Test POST stel Bad Data', () => {
         });
     });
 
-    test('POST Bad INR -- It should respond with test code 400 and Value should bve less', async () => {
+    test('POST Bad INR -- It should respond with test code 400 and Value should be less', async () => {
         const response = await request(app)
             .post('/stel')
             .set(headerKey, headerValue)

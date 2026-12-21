@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Pulse Oximetry Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
  "data": {
     "spo2": {
@@ -18,7 +18,7 @@ JOI Validation script is for JSON Pulse Oximetry Object Below
 
 function validateSpO2(measurementData) {
     const SpO2Schema = Joi.object({
-        "spo2": {
+        "spo2": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -28,9 +28,9 @@ function validateSpO2(measurementData) {
             "unit": Joi.string()
                 .valid("%")
                 .required()
-        },
+        }).required(),
 
-        "heartRate": {
+        "heartRate": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -41,7 +41,7 @@ function validateSpO2(measurementData) {
                 .strict()
                 .valid("bpm")
                 .required()
-        },
+        }).required(),
     })
     const { error, value } = SpO2Schema.validate(measurementData)
 
@@ -49,20 +49,5 @@ function validateSpO2(measurementData) {
         return error.details[0].message
     }
 }
-
-const measurementData = {
-    "spo2": {
-        "value": 96,
-        "unit": "%"
-    },
-    "heartRate": {
-        "value": 87,
-        "unit": "bpm"
-    }
-};
-
-// const result = validateSpO2(measurementData);
-// console.log(result);
-
 
 module.exports = validateSpO2;

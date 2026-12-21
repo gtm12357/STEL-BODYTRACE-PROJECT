@@ -3,6 +3,7 @@ const {
     getAllStelMeasurements,
 } = require('../../models/stel.model');
 
+const { isAuthorizedStelRequest } = require('../../utils/auth');
 const generalStelSchemaValidation = require('../../utils/apiValidation/stel/stelPostValidation');
 const { getAllStelBloodPressures } = require('../../models/stel/stel.model.bp');
 const { getAllStelSpo2s } = require('../../models/stel/stel.model.spo2');
@@ -16,16 +17,13 @@ const { getAllStelWearableMeasurements } = require('../../models/stel/stel.model
 const { getAllStelWeights } = require('../../models/stel/stel.model.weight')
 
 function httpReceiveStelMeasurements(req, res) {
-    const header = req.header('Authorization');
-    
-    if (header != "Bearer 1234") {
+    if (!isAuthorizedStelRequest(req.header('Authorization'))) {
         return res.status(401).json({
             "result": "Unauthorized",
         })
     }
     const measurement = req.body;
 
-    //TODO: validation
     const validationResult = generalStelSchemaValidation(measurement);
 
     if (validationResult != undefined) {

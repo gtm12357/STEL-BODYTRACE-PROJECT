@@ -167,20 +167,17 @@ function convertDataTemperature(data) {
 
 function convertDataWearable(data) {
     const generalData = generalDataJSON(data);
-    console.log(data.measure.data.steps)
     if (!data.measure.data.steps) {
         data.measure.data.steps = {};
         data.measure.data.steps.value = null;
         data.measure.data.steps.unit = null;
     };
-    console.log(data.measure.data.steps)
 
     if (!data.measure.data.heartRate) {
         data.measure.data.heartRate = {};
         data.measure.data.heartRate.value = null;
         data.measure.data.heartRate.unit = null;
     };
-    console.log(flattenJSON(data));
     return flattenJSON({
         generalData,
         steps: data.measure.data.steps.value,

@@ -3,14 +3,14 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Wearable Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
  "data": {
     Optional["steps"]: {
       "value": 101,
-      "unit": "steps"
+      "unit": null
     },
-    Optional[  "heartRate"]: {
+    Optional["heartRate"]: {
         "value": 87,
         "unit": "bpm"
     }

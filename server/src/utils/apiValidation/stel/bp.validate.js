@@ -2,7 +2,7 @@ const Joi = require('joi');
 
 /*
 JOI Validation script is for JSON Blood Pressure Object Below
-** NOTE ** Optionals also TODO: update ranges appropriately
+** NOTE ** Optional keys are marked. Ranges are broad plausibility limits, not clinical thresholds
 
 "data": {
     "heartRate": {
@@ -26,7 +26,7 @@ JOI Validation script is for JSON Blood Pressure Object Below
 
 function validateBp(measurementData) {
     const bpSchema = Joi.object({
-        "heartRate": {
+        "heartRate": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -36,9 +36,9 @@ function validateBp(measurementData) {
             "unit": Joi.string()
                 .valid("bpm")
                 .required()
-        },
+        }).required(),
 
-        "systolic": {
+        "systolic": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(40)
@@ -49,9 +49,9 @@ function validateBp(measurementData) {
                 .strict()
                 .valid("mmHg")
                 .required()
-        },
+        }).required(),
 
-        "diastolic": {
+        "diastolic": Joi.object({
             "value": Joi.number()
                 .strict()
                 .min(0)
@@ -61,7 +61,7 @@ function validateBp(measurementData) {
             "unit": Joi.string()
                 .valid("mmHg")
                 .required()
-        },
+        }).required(),
 
         "irregularPulse": Joi.object({
             "value": Joi.alternatives().try(Joi.boolean().strict()),

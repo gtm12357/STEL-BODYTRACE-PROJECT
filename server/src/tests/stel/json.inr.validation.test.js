@@ -34,7 +34,7 @@ describe('Test Validation Script', () => {
         expect(validationINR).toBe("\"value\" missing required peer \"unit\"");
     });
 
-    test('INR Units incorrect-- It should respond with should = INRm', () => {
+    test('INR Units incorrect-- It should respond with should = null', () => {
         const validationINR = generalStelSchemaValidation(measurementDataINRUnitsIncorrect);
         expect(validationINR).toBe("\"inr.unit\" must be [null]");
     });
@@ -64,7 +64,7 @@ describe('Test Validation Script', () => {
         expect(validationINR).toBe("\"pt.unit\" is required");
     });
 
-    test('PT Unit Invalid-- It should respond with "secs" required]', () => {
+    test('PT Unit Invalid-- It should respond with "secs" required', () => {
         const validationINR = generalStelSchemaValidation(measurementDataPtUnitInvalid);
         expect(validationINR).toBe( "\"pt.unit\" must be [secs]");
     });
@@ -104,7 +104,7 @@ describe('Test Validation Script', () => {
         expect(validationINR).toBe("\"value\" missing required peer \"unit\"");
     });
 
-    test('INR Status Unit Invalid-- It should respond with null required]', () => {
+    test('INR Status Unit Invalid-- It should respond with null required', () => {
         const validationINR = generalStelSchemaValidation(measurementDataStatusUnitInvalid);
         expect(validationINR).toBe("\"status.unit\" must be [null]");
     });

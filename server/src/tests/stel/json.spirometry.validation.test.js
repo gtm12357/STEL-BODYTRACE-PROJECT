@@ -64,7 +64,7 @@ describe('Test Validation Script', () => {
         expect(validationSpirometry).toBe("\"fev1.unit\" is required");
     });
 
-    test('fev1 Unit Invalid-- It should respond with "secs" required]', () => {
+    test('fev1 Unit Invalid-- It should respond with "liters" required', () => {
         const validationSpirometry = generalStelSchemaValidation(measurementDataFev1UnitInvalid);
         expect(validationSpirometry).toBe( "\"fev1.unit\" must be [liters]");
     });
@@ -124,7 +124,7 @@ describe('Test Validation Script', () => {
         expect(validationSpirometry).toBe("\"fev6.unit\" is required");
     });
 
-    test('fev6 Unit Invalid-- It should respond with null required]', () => {
+    test('fev6 Unit Invalid-- It should respond with null required', () => {
         const validationSpirometry = generalStelSchemaValidation(measurementDataFev6UnitInvalid);
         expect(validationSpirometry).toBe("\"fev6.unit\" must be [liters]");
     });
@@ -154,7 +154,7 @@ describe('Test Validation Script', () => {
         expect(validationSpirometry).toBe("\"value\" missing required peer \"unit\"");
     });
 
-    test('fev1fev6 Units incorrect-- It should respond with should = fev1fev6m', () => {
+    test('fev1fev6 Units incorrect-- It should respond with should = null', () => {
         const validationSpirometry = generalStelSchemaValidation(measurementDataFev1fev6UnitsIncorrect);
         expect(validationSpirometry).toBe("\"fev1fev6.unit\" must be [null]");
     });

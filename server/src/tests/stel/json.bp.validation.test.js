@@ -66,7 +66,7 @@ describe('Test Validation Script', () => {
         expect(validationBP).toBe("\"diastolic.value\" must be less than or equal to 200");
     });
 
-    test('BP Irregular Pulse [Optional}-- It should respond with greater than undefined', () => {
+    test('BP Irregular Pulse [Optional]-- It should respond with undefined', () => {
         const validationBP = generalStelSchemaValidation(measurementDataBPIrregularPulseOptional);
         expect(validationBP).toStrictEqual(undefined);
     });

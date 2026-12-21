@@ -53,7 +53,7 @@ describe('Test Validation Script', () => {
         expect(validationBP).toBe("\"spo2.value\" must be a number");
     });
 
-    test('SpO2  Units missing-- It should respond with required', () => {
+    test('SpO2 Units missing-- It should respond with required', () => {
         const validationBP = generalStelSchemaValidation(measurementDataSpO2UnitsMissing);
         expect(validationBP).toBe( "\"spo2.unit\" is required");
     });

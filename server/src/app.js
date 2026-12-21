@@ -19,7 +19,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')))
 app.use('/stel', stelRouter);
 app.use('/bodytrace', bodytraceRouter);
 
-// Serves the built React client, or the placeholder status page before a client build
+// Serves the status page
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 })

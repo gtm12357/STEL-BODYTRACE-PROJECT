@@ -1,6 +1,6 @@
 # STEL × BodyTrace — RPM Device Ingestion API
 
-[![Tests](https://github.com/gtm12357/STEL-BODYTRACE-PROJECT/actions/workflows/test.yml/badge.svg)](https://github.com/gtm12357/STEL-BODYTRACE-PROJECT/actions/workflows/test.yml)
+[![Tests](https://github.com/gtm12357/stel-rpm-ingestion-api/actions/workflows/test.yml/badge.svg)](https://github.com/gtm12357/stel-rpm-ingestion-api/actions/workflows/test.yml)
 ![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-339933)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -114,8 +114,8 @@ A rejected payload returns `400` with the reason:
 Requires Node.js 18 or later; `.nvmrc` pins the version used in CI.
 
 ```bash
-git clone https://github.com/gtm12357/STEL-BODYTRACE-PROJECT.git
-cd STEL-BODYTRACE-PROJECT
+git clone https://github.com/gtm12357/stel-rpm-ingestion-api.git
+cd stel-rpm-ingestion-api
 npm run install-server
 npm run install-client
 cp server/.env.example server/.env   # then set STEL_WEBHOOK_TOKEN

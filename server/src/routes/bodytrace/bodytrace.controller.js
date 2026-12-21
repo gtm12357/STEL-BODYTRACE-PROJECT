@@ -5,7 +5,7 @@ const {
 
 const generalBodytraceSchemaValidation = require('../../utils/apiValidation/bodytrace/bodytracePostValidation');
 const { getAllBodytraceBloodPressures } = require('../../models/bodytrace/bodytrace.model.bp');
-const { getAllBodytraceWeights } = require('../../models/bodytrace/bodytrace.model.bp');
+const { getAllBodytraceWeights } = require('../../models/bodytrace/bodytrace.model.weight');
 
 function httpReceiveBodytraceMeasurements(req, res) {
     const measurement = req.body;

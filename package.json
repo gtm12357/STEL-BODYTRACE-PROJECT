@@ -2,16 +2,11 @@
   "name": "stel-rpm-ingestion-api",
   "version": "1.0.0",
   "description": "Push-based RPM device ingestion API for Stel and BodyTrace devices",
-  "main": "index.js",
   "scripts": {
     "install-server": "npm install --prefix server",
-    "install-client": "npm install --prefix client",
-    "install": "npm run install-server && npm run install-client",
     "server": "npm run watch --prefix server",
-    "client": "npm start --prefix client",
-    "watch": "npm run server & npm run client",
-    "deploy": "npm run build --prefix client && npm start --prefix server",
-    "test": "npm test --prefix server && CI=true npm test --prefix client -- --watchAll=false"
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
   },
   "repository": {
     "type": "git",

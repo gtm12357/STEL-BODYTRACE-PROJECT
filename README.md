@@ -1,4 +1,4 @@
-# STEL × BodyTrace — RPM Device Ingestion API
+# Stel RPM Ingestion API
 
 [![Tests](https://github.com/gtm12357/stel-rpm-ingestion-api/actions/workflows/test.yml/badge.svg)](https://github.com/gtm12357/stel-rpm-ingestion-api/actions/workflows/test.yml)
 ![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-339933)
@@ -13,7 +13,7 @@ This is a push-based webhook service that receives remote patient monitoring (RP
 The service is **push-based: it does not poll vendor APIs.** Stel's hub delivers each reading as an HTTP POST.
 
 ```mermaid
-flowchart LR
+flowchart TD
     D[Device] --> H[Stel hub]
     H -->|POST /stel + bearer token| A{Token valid?}
     A -->|no| E1[401]
@@ -117,15 +117,11 @@ Requires Node.js 18 or later; `.nvmrc` pins the version used in CI.
 git clone https://github.com/gtm12357/stel-rpm-ingestion-api.git
 cd stel-rpm-ingestion-api
 npm run install-server
-npm run install-client
 cp server/.env.example server/.env   # then set STEL_WEBHOOK_TOKEN
 
 npm run server    # API on http://localhost:8000, restarts on change
-npm run client    # React client on http://localhost:3000, in a second terminal
-npm test          # server and client tests
+npm test
 ```
-
-The npm scripts assume a POSIX shell (Linux, macOS or WSL).
 
 ## Configuration
 
@@ -163,8 +159,7 @@ server/
       utils.js              Normalization and flattening
       apiValidation/        Joi schemas: the envelope plus one per type
     tests/                  Jest and Supertest suites
-  public/                   Status page, replaced by the client build
-client/                     Create React App shell
+  public/                   Status page
 docs/test-matrix.md         Fixtures and expected validation results
 ```
 
@@ -188,7 +183,6 @@ These names are kept for compatibility:
 
 - **Stel integration:** implemented and tested for all ten measurement types.
 - **BodyTrace integration:** routes and storage are scaffolded. Payload validation is not implemented, so `POST /bodytrace` returns 501.
-- **Client:** Create React App shell with no dashboard yet.
 
 ## Limitations
 

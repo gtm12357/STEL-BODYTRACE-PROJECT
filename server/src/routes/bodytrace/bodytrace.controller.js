@@ -10,11 +10,11 @@ const { getAllBodytraceWeights } = require('../../models/bodytrace/bodytrace.mod
 function httpReceiveBodytraceMeasurements(req, res) {
     const measurement = req.body;
 
-    //TODO: validation
+    // Validation is not implemented yet, so every payload is currently rejected with 501
     const validationResult = generalBodytraceSchemaValidation(measurement);
 
     if (validationResult != undefined) {
-        return res.status(400).json({
+        return res.status(501).json({
             "result": validationResult,
         });
     } else {

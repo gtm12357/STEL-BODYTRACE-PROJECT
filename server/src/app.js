@@ -5,7 +5,6 @@ const morgan = require('morgan');
 
 const stelRouter = require('./routes/stel/stel.router');
 const bodytraceRouter = require('./routes/bodytrace/bodytrace.router');
-//const launchesRouter = require('./routes/launches/launches.router');
 
 const app = express();
 
@@ -19,12 +18,8 @@ app.use(express.static(path.join(__dirname, '..', 'public')))
 
 app.use('/stel', stelRouter);
 app.use('/bodytrace', bodytraceRouter);
-//app.use('/launches', launchesRouter);
-/*
-because we have client side routing we add the *
-it matches any endpoint that isn't matched above
-is is passed to react index html to handle routing
-*/
+
+// Serves the built React client, or the placeholder status page before a client build
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 })

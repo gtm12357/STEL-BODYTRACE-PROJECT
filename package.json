@@ -1,5 +1,5 @@
 {
-  "name": "stel-bodytrace-project",
+  "name": "stel-rpm-ingestion-api",
   "version": "1.0.0",
   "description": "Push-based RPM device ingestion API for Stel and BodyTrace devices",
   "main": "index.js",
@@ -15,14 +15,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gtm12357/STEL-BODYTRACE-PROJECT.git"
+    "url": "git+https://github.com/gtm12357/stel-rpm-ingestion-api.git"
   },
   "author": "Gennaro T. Maida, MS",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/gtm12357/STEL-BODYTRACE-PROJECT/issues"
+    "url": "https://github.com/gtm12357/stel-rpm-ingestion-api/issues"
   },
-  "homepage": "https://github.com/gtm12357/STEL-BODYTRACE-PROJECT#readme",
+  "homepage": "https://github.com/gtm12357/stel-rpm-ingestion-api#readme",
   "engines": {
     "node": ">=18"
   }

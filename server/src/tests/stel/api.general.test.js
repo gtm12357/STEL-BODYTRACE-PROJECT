@@ -2,7 +2,7 @@ const request = require('supertest');
 const app = require('../../app');
 
 const headerKey = "Authorization";
-const headerValue = "Bearer 1234";
+const headerValue = `Bearer ${process.env.STEL_WEBHOOK_TOKEN}`;
 
 /*
 Testing GET requests -- Basic testing Response codes and basic API Functionality.  Validation is done extensively
@@ -126,9 +126,6 @@ files.  This is testing status codes and API general function
 */
 
 describe('Test POST stel', () => {
-    const headerKey = "Authorization";
-    const headerValue = "Bearer 1234";
-
     const bloodPressureData = {
         "id": "35263822-7b2e-4683-8720-d31ffb12149b",
         "meta": {
